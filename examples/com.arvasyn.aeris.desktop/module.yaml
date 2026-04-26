@@ -6,8 +6,9 @@ provides:
 
 # Display & Graphics are automatically included in the core image
 dependencies:
+  # Graphics are provided by the GPU driver needed. Like Mesa for AMD and Intel, or NVIDIA's proprietary driver for NVIDIA cards.
+  - graphics
   - core.display
-  - core.graphics
 
 packages:
   - name: gdm
