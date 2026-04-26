@@ -1,0 +1,22 @@
+name: com.arvasyn.aeris.hello-world
+version: 1.0
+
+build:
+  system: make
+  # Arguments also support variables like `%ARCH%`
+  arguments:
+    - build
+
+provides:
+  - hello-world
+
+dependencies:
+  - core.base
+
+packages:
+  - name: hello-world
+    source: build
+
+filesystem:
+  - path: /usr/bin/hello-world
+    type: binary

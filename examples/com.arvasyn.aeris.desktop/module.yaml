@@ -1,0 +1,27 @@
+name: com.arvasyn.aeris.desktop
+version: 1.0
+
+provides:
+  - desktop
+
+# Display & Graphics are automatically included in the core image
+dependencies:
+  - core.display
+  - core.graphics
+
+packages:
+  - name: gdm
+    source: apt
+    version: "*"
+  - name: gnome-shell
+    source: apt
+
+# This will enable the GDM service
+services:
+  - name: gdm
+    enabled: true
+
+# Custom directory to include for specific configuration or extra files that are not part of the standard package installation
+filesystem:
+  - path: /etc/gdm3
+    type: directory
